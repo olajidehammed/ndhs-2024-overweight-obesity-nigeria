@@ -64,4 +64,7 @@ Olajide Hammed Abolade
 
 University of Ibadan
 
-ORCID: (Add your ORCID here)
+Department of Human Nutrition and Dietetics  
+University of Ibadan, Nigeria
+
+ORCID: https://orcid.org/0009-0008-9834-7358
