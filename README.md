@@ -1,10 +1,12 @@
 # 🇳🇬 NDHS 2024 Overweight & Obesity Analysis
 
+> **Version notice:** This repository currently contains an earlier exploratory analysis snapshot, not the revised manuscript analysis. The eligibility criteria, model specifications and results below are historical and should not be cited as the final research findings. The revised code is being reviewed for a separate release. Restricted DHS data must not be committed.
+
 > A comprehensive secondary analysis of the **2024 Nigeria Demographic and Health Survey (NDHS)** examining the prevalence and determinants of overweight and obesity among women of reproductive age using Python.
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
 ![Google Colab](https://img.shields.io/badge/Google-Colab-F9AB00?logo=googlecolab)
-![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+![Status](https://img.shields.io/badge/Status-Earlier%20snapshot-lightgrey)
 ![Public Health](https://img.shields.io/badge/Domain-Public%20Health-success)
 
 ---
@@ -113,7 +115,7 @@ Interpretation
 ```
 ndhs-2024-overweight-obesity-nigeria/
 │
-├── NDHS_Analysis.ipynb
+├── NDHS_Analysis (1).ipynb
 ├── README.md
 ├── requirements.txt
 ├── LICENSE
@@ -136,7 +138,7 @@ The analysis included:
 - Multinomial logistic regression
 - Model diagnostics (VIF, Nagelkerke R², McFadden R²)
 
-Note: the notebook documents the full modelling process, including an initial model, a corrected model (underweight excluded, normal weight as clean reference), and a final model (parity removed after VIF assessment flagged collinearity). The **final model** is the one reported above and should be treated as the primary result.
+Note: the notebook documents the full modelling process, including an initial model, a corrected model (underweight excluded, normal weight as clean reference), and a final model (parity removed after VIF assessment flagged collinearity). The model reported above was the final model for this historical notebook only; it is not the primary model of the revised manuscript.
 
 ---
 
@@ -154,7 +156,7 @@ Install dependencies
 pip install -r requirements.txt
 ```
 
-Open `NDHS_Analysis.ipynb` and run all cells. (Note: you will need your own DHS data access to reproduce the raw-data steps — see Dataset section above.)
+Open `NDHS_Analysis (1).ipynb` and run all cells. (Note: you will need your own DHS data access to reproduce the raw-data steps — see Dataset section above.)
 
 ---
 
