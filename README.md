@@ -1,3 +1,17 @@
+# NDHS 2024: Double burden of malnutrition among Nigerian women
+
+**Publication status:** Accepted by BMC Nutrition (author-reported); article DOI pending.
+
+**Accepted study:** Sociodemographic and Socioeconomic Factors Associated with Underweight and Overweight/Obesity Among Nigerian Women Aged 20–49: A Cross-Sectional Multinomial Analysis of the 2024 Nigeria Demographic and Health Survey.
+
+The accepted study analyzed 9,896 eligible women aged 20–49. Survey-weighted prevalence was 13.42% for underweight and 30.05% for overweight/obesity. The primary analysis used a survey-weighted multinomial model with normal weight as reference, 25 category-specific Wald contrasts and Holm adjustment. Independent R replication was documented in the manuscript supplement.
+
+**Repository migration in progress:** The publication companion code has been prepared and locally smoke-tested, but has not yet been transferred into this repository. The notebook below is an earlier exploratory analysis, not the accepted analysis. Do not cite its estimates as the accepted findings.
+
+Restricted DHS microdata must be obtained separately from https://dhsprogram.com/ and must never be committed.
+
+## Historical exploratory snapshot
+
 # 🇳🇬 NDHS 2024 Overweight & Obesity Analysis
 
 > **Version notice:** This repository currently contains an earlier exploratory analysis snapshot, not the revised manuscript analysis. The eligibility criteria, model specifications and results below are historical and should not be cited as the final research findings. The revised code is being reviewed for a separate release. Restricted DHS data must not be committed.
