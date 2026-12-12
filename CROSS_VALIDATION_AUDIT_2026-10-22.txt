@@ -1,0 +1,31 @@
+INDEPENDENT R REPLICATION AUDIT — 22 OCTOBER 2026
+
+Environment reported by the user
+- R 4.6.1 (2026-06-24)
+- haven 2.5.5; dplyr 1.2.1; survey 4.5; VGAM 1.1.14; svyVGAM 1.3
+- Script exit code: 0
+- Run log reported no warnings
+
+Model-comparison audit
+- Outcome-specific coefficient comparison rows: 50
+- Missing R estimates: 0
+- Missing Python estimates: 0
+- Duplicate term/outcome pairs: 0
+- Category-specific Wald comparisons: 25
+- Missing R Wald p-values: 0
+- Missing Python Wald p-values: 0
+
+Maximum absolute R-versus-Python differences
+- beta: 7.579959227e-08
+- SE: 3.503402511e-05
+- RRR: 3.348644079e-08
+- lower 95% confidence limit: 2.2008142e-05
+- upper 95% confidence limit: 4.181311738e-05
+- coefficient p-value: 3.55259255e-05
+- category-specific Wald p-value: 2.42321007348778e-05
+
+Interpretation
+The two implementations show close numerical concordance for the fitted model. They are not numerically identical; retain and report the small residual SE and p-value differences. The R script writes full row-level comparison CSVs to replication_output/ when rerun with authorised DHS microdata; this archive contains the script and the numerical audit summary, not the restricted microdata or runtime-generated row-level outputs.
+
+Sample-flow import note
+The first R run used haven's default user_na=FALSE import for V445 flow counting, which converted some SPSS user-defined missing codes to NA. That did not change the valid-BMI analysis sample or the coefficient comparisons, but it made the flow rows disagree with the Python audit. The script was patched to read V445 separately with user_na=TRUE for sample-flow counts while leaving the analytic import/model unchanged. The patched flow check was run and passed: 14,457 V445 records including 296 flags; 465 eligible women without a V445 record; 14,161 valid BMI records; final analytic N=9,896.

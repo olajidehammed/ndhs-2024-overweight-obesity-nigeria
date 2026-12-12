@@ -1,0 +1,25 @@
+OPTIONAL REPRODUCIBILITY GUIDE — COMPLETED R REPLICATION
+
+The independent R cross-validation and patched V445 sample-flow audit were completed for the current working analysis. This file is an optional reproducibility guide; it is not a request to rerun the analysis before reading the results.
+
+Denominator reconciliation update: the final analytic sample contains N=9,896 unweighted records. Applying the original DHS weights (V005 / 1,000,000) to those eligible records gives a weight sum of 9,691.4, which rounds to 9,691 and aligns numerically with the 2024 NDHS Final Report, Table 11.14.1. These are different quantities: retain N=9,896 as the unweighted number of records analysed, and do not change the eligibility rule merely to force that N to equal 9,691. The diagnostic script is available for reproducibility; this is not an outstanding submission hold.
+
+1. Extract this code package.
+2. Obtain NGIR8BFL.sav through the DHS Program under the applicable data-use agreement; do not redistribute the microdata.
+3. Optionally rerun the diagnostic denominator comparison in the authorised Python/Colab environment:
+
+   python audit_sample_denominator.py /full/path/to/NGIR8BFL.sav
+
+   The script compares recent-birth eligibility using V222, B19$01, and V008-B3$01, and prints counts of missing month values and eligibility disagreements. Review the result against the official DHS definition before proceeding.
+
+4. To reproduce the completed model cross-validation, run the Python analysis and then source replication/replication_R.R in an R environment with haven, dplyr, survey, VGAM, and svyVGAM installed. Set NDHS_DATA_PATH to the authorised local data file if needed.
+5. Expected prior model comparison summary: 50 non-intercept coefficient rows and 25 category-specific Wald contrasts, with no missing or duplicate mappings. Maximum absolute differences were beta 7.58e-08, SE 3.5034e-05, RRR 3.35e-08, lower CI 2.2008e-05, upper CI 4.1813e-05, coefficient P 3.5526e-05, and Wald P 2.4232e-05.
+6. The patched V445 flow audit passed for 14,457 recorded V445 values including 296 flags, 465 eligible women without a V445 record, 14,161 valid BMI values, and analytic N=9,896. The weight-sum comparison above documents the denominator reconciliation; no selective exclusions are justified by the difference between weighted and unweighted counts.
+
+Do not upload NGIR8BFL.sav in the analysis-code ZIP. The DHS data-use agreement governs access to the source microdata.
+
+UPDATED OCCUPATION CHECK
+Six respondents have V717=96 (“Other”); their BMI distribution was four normal-weight, two underweight, and zero overweight/obesity. The primary model retains them in “services/manual/other”.
+
+COLAB NOTE
+If using a Python notebook, do not paste R syntax into a Python cell. Run the R script in a genuine R session or use the supplied Python launcher to call Rscript where available.
